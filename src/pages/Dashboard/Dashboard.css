@@ -1,0 +1,641 @@
+/* ========== LAYOUT GENERAL DEL DASHBOARD ========== */
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #07303d 0, #020711 45%, #020509 100%);
+  color: #f5f5f5;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ========== SIDEBAR ========== */
+
+.dashboard-sidebar {
+  width: 260px;
+  background: radial-gradient(circle at top, #071b24 0, #02040a 65%);
+  border-right: 1px solid rgba(0, 255, 170, 0.18);
+  /* Menú más pegado al margen izquierdo */
+  padding: 1.8rem 1.2rem 1.8rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #26d07c, #1dbf73);
+  color: #020711;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.logo-text {
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  color: #a9ffce;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.sidebar-heading {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #6a8194;
+  margin: 0 0 0.15rem 0;
+  padding-left: 0; /* pegado al margen */
+}
+
+.sidebar-link {
+  background: transparent;
+  border: none;
+  text-align: left;
+  color: #c3d6e5;
+  font-size: 0.86rem;
+  padding: 0.35rem 0;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.sidebar-link:hover {
+  background: rgba(0, 255, 170, 0.08);
+  color: #ffffff;
+  transform: translateX(1px);
+}
+
+.sidebar-link-active {
+  background: linear-gradient(120deg, rgba(0, 255, 170, 0.16), rgba(0, 182, 255, 0.08));
+  color: #ffffff;
+}
+
+/* ========== CONTENIDO PRINCIPAL ========== */
+
+.dashboard-main {
+  flex: 1;
+  padding: 1.8rem 2.2rem 2.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+/* Header superior */
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dashboard-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.dashboard-subtitle {
+  font-size: 0.9rem;
+  color: #a0b5c7;
+  margin-top: 0.2rem;
+}
+
+.dashboard-user {
+  text-align: right;
+}
+
+.user-name {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.user-role {
+  display: block;
+  font-size: 0.8rem;
+  color: #8da1b1;
+}
+
+/* GRID SUPERIOR */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+  gap: 1.5rem;
+}
+
+.dashboard-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tarjetas genéricas */
+
+.dashboard-card {
+  background: radial-gradient(circle at top, #071b24 0, #031017 55%, #020810 100%);
+  border-radius: 18px;
+  padding: 1.5rem 1.6rem 1.3rem;
+  border: 1px solid rgba(0, 255, 170, 0.18);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+}
+
+.dashboard-card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.dashboard-card-subtitle {
+  font-size: 0.86rem;
+  color: #9cb1c2;
+  margin-bottom: 0.9rem;
+}
+
+.dashboard-empty-text {
+  font-size: 0.85rem;
+  color: #8ea2b6;
+}
+
+/* ========== FACTURAS PRÓXIMAS A VENCER ========== */
+
+.invoice-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #061620;
+  border-radius: 9px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.65rem;
+  border: 1px solid rgba(0, 255, 170, 0.18);
+}
+
+.invoice-text {
+  font-size: 0.9rem;
+  color: #e8f5ff;
+}
+
+/* ========== BOTONES PEQUEÑOS REUTILIZABLES ========== */
+
+.btn-small {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, opacity 0.12s ease;
+}
+
+.btn-small:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+/* Verde: Cobrado */
+.btn-success {
+  background: #16c784;
+  color: #021017;
+  box-shadow: 0 0 12px rgba(22, 199, 132, 0.5);
+}
+
+/* Amarillo: Seguimiento */
+.btn-warning {
+  background: #f6b83f;
+  color: #201400;
+  box-shadow: 0 0 12px rgba(246, 184, 63, 0.45);
+}
+
+/* Rojo: Eliminar nota */
+.btn-danger {
+  background: #ff4b5c;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(255, 75, 92, 0.45);
+}
+
+/* ========== COTIZACIONES ========== */
+
+.quote-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #061620;
+  border-radius: 9px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.7rem;
+  border: 1px solid rgba(0, 182, 255, 0.25);
+}
+
+.quote-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.quote-id {
+  font-size: 0.85rem;
+  color: #7fdcff;
+}
+
+.quote-client {
+  font-size: 0.9rem;
+  color: #ddeeff;
+}
+
+.quote-desc {
+  font-size: 0.82rem;
+  color: #9fb3c3;
+}
+
+/* ========== CONFIGURACIÓN (RANGO / CAI) ========== */
+
+.config-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.1fr);
+  gap: 1.2rem;
+  margin-top: 0.4rem;
+}
+
+.config-group {
+  background: #041119;
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(0, 255, 170, 0.16);
+}
+
+.config-heading {
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.config-label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  color: #b7c9d8;
+  margin-bottom: 0.5rem;
+}
+
+.config-input {
+  margin-top: 0.18rem;
+  border-radius: 8px;
+  border: 1px solid rgba(112, 143, 165, 0.7);
+  background: #020b11;
+  padding: 0.4rem 0.55rem;
+  font-size: 0.82rem;
+  color: #e9f4ff;
+}
+
+.config-input:focus {
+  outline: none;
+  border-color: #22d39c;
+  box-shadow: 0 0 0 1px rgba(34, 211, 156, 0.5);
+}
+
+.config-help {
+  font-size: 0.78rem;
+  color: #7e97aa;
+  margin-top: 0.25rem;
+}
+
+.config-save-button {
+  grid-column: 1 / -1;
+  margin-top: 0.3rem;
+  align-self: flex-end;
+  justify-self: flex-end;
+  padding: 0.55rem 1.4rem;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(120deg, #26d07c, #1dbf73);
+  color: #020711;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(23, 199, 132, 0.55);
+  transition: transform 0.12s ease, box-shadow 0.15s ease, opacity 0.12s ease;
+}
+
+.config-save-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 26px rgba(23, 199, 132, 0.75);
+}
+
+/* ========== NOTAS PARA EL EQUIPO ========== */
+
+.dashboard-notes {
+  margin-top: 0.3rem;
+}
+
+.notes-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) auto;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  margin-top: 0.4rem;
+}
+
+.notes-textarea {
+  resize: vertical;
+  min-height: 70px;
+  max-height: 150px;
+  border-radius: 10px;
+  border: 1px solid rgba(110, 138, 160, 0.8);
+  background: #020a10;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.86rem;
+  color: #e6f0ff;
+}
+
+.notes-textarea:focus {
+  outline: none;
+  border-color: #22d39c;
+  box-shadow: 0 0 0 1px rgba(34, 211, 156, 0.5);
+}
+
+.notes-add-button {
+  align-self: flex-start;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(120deg, #26d0ff, #1a9bf0);
+  color: #f5fbff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(38, 208, 255, 0.55);
+  transition: transform 0.12s ease, box-shadow 0.15s ease, opacity 0.12s ease;
+}
+
+.notes-add-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 24px rgba(38, 208, 255, 0.8);
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.note-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #061520;
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgba(0, 182, 255, 0.25);
+}
+
+.note-text {
+  font-size: 0.86rem;
+  color: #ddeeff;
+  margin-right: 1rem;
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 980px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
+
+  .dashboard-sidebar {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 1rem 1.4rem;
+    gap: 1.3rem;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: row;
+    gap: 1.4rem;
+  }
+
+  .sidebar-section {
+    min-width: 145px;
+  }
+
+  .dashboard-main {
+    padding: 1.2rem 1.4rem 2rem;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .config-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .notes-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ===== NAV ===== */
+.sidebar-nav {
+  padding: 0;
+  margin: 0;
+}
+
+/* ===== SECCIONES ===== */
+.sidebar-section {
+  margin-bottom: 22px;
+  padding: 0;                   /* SIN padding lateral */
+}
+
+/* ===== TÍTULOS (ACCIONES, FACTURAS, ETC) ===== */
+.sidebar-heading {
+  margin: 0 0 8px 0;
+  padding-right: 190px;           /* PEGADO A LA LÍNEA AZUL */
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #7fa6b8;
+  font-weight: 600;
+}
+
+/* ===== LINKS / BOTONES ===== */
+.sidebar-link {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #e6f4fa;
+  text-align: left;
+  padding: 10px 12px;           /* MISMO margen que títulos */
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background: rgba(46, 230, 166, 0.08);
+}
+
+/* ===== LINK ACTIVO ===== */
+.sidebar-link-active {
+  background: rgba(46, 230, 166, 0.18);
+  color: #2ee6a6;
+  font-weight: 600;
+  border-left: 4px solid #2ee6a6;   /* TU LÍNEA AZUL */
+  padding-left: 2%;               /* 12 - 4px del border */
+}
+
+
+/* ===== FIX: Alinear a la izquierda los TÍTULOS del menú (ACCIONES, FACTURAS, etc.) ===== */
+/* Cambia/ajusta los selectores si tus títulos tienen otro nombre de clase */
+.sidebar .menu-title,
+.sidebar .section-title,
+.sidebar .titulo-seccion,
+.sidebar .menu-section-title {
+  text-align: left !important;
+
+  /* por si están centrados con flex */
+  display: block !important;
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+
+  /* que no se "centren" por márgenes */
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+
+  /* igualar con el padding de los links (ajusta si tus links usan otro) */
+  padding-left: 0 !important;
+}
+
+/* ======================
+   Tablas + búsqueda
+   ====================== */
+.data-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.data-search {
+  flex: 1;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.data-search label {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8aa1b5;
+}
+
+.data-search input {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 255, 170, 0.2);
+  background: rgba(2, 7, 17, 0.35);
+  color: #eaf6ff;
+  outline: none;
+}
+
+.data-table-wrap {
+  margin-top: 14px;
+  overflow-x: auto;
+  border: 1px solid rgba(0, 255, 170, 0.12);
+  border-radius: 14px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table thead th {
+  text-align: left;
+  padding: 12px 10px;
+  color: #bfe6ff;
+  border-bottom: 1px solid rgba(0, 255, 170, 0.18);
+  background: rgba(0, 255, 170, 0.04);
+  white-space: nowrap;
+}
+
+.data-table tbody td {
+  padding: 12px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: #eaf6ff;
+  vertical-align: top;
+}
+
+.data-table tbody tr:hover {
+  background: rgba(0, 255, 170, 0.05);
+}
+
+.actions-inline {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ======================
+   Tema claro
+   ====================== */
+.theme-light .dashboard-layout {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.theme-light .dashboard-sidebar {
+  background: #0b1220;
+}
+
+.theme-light .dashboard-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  color: #111827;
+}
+
+.theme-light .dashboard-card-subtitle,
+.theme-light .dashboard-subtitle {
+  color: #4b5563;
+}
+
+.theme-light .data-search input {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  color: #111827;
+}
+
+.theme-light .data-table thead th {
+  background: #f9fafb;
+  color: #111827;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.theme-light .data-table tbody td {
+  color: #111827;
+  border-bottom: 1px solid #e5e7eb;
+}
